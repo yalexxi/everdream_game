@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111329">
+<title>EVERDREAM — Выбор расы</title>
+<style>
+:root{--gold:#f7d58a;--violet:#b89aff;--ink:#101329;--panel:rgba(17,20,48,.88)}
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:Georgia,"Times New Roman",serif;background:#101329;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 18%,#554b91 0,transparent 38%),radial-gradient(ellipse at 82% 20%,#342e73 0,transparent 35%),linear-gradient(145deg,#11152f,#201b49 55%,#11152d)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:53px 53px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid #d8c18b55;background:#0b1029a8;backdrop-filter:blur(12px)}
+.logo{font-size:clamp(25px,4vw,38px);letter-spacing:3px;color:#ffe7b2;text-shadow:0 0 18px #d6a9ff}.tag{font-style:italic;color:#d8c9ff;font-size:14px}
+main{max-width:1250px;margin:auto;padding:26px 18px 40px}.title{text-align:center;margin:6px 0 24px}.title h1{margin:0;color:#ffe1a1;font-size:clamp(29px,5vw,48px);text-shadow:0 3px 18px #e7b85c55}.title p{margin:8px 0;color:#d8d5f4;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:20px;align-items:stretch}
+.races{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{border:1px solid #c4b4e7aa;background:linear-gradient(160deg,#29315bdb,#151b3deF);border-radius:15px;padding:10px 5px 12px;color:#fff;min-height:140px;cursor:pointer;transition:.2s;box-shadow:0 8px 22px #05081766;text-align:center;font:inherit}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}.card.active{border:2px solid #ffe2a0;box-shadow:0 0 0 2px #e5bd6555,0 0 25px #eacb8a77;background:linear-gradient(160deg,#65518b,#25244f)}
+.symbol{height:76px;display:grid;place-items:center;font-size:49px;filter:drop-shadow(0 5px 7px #0008)}.card b{display:block;font-size:15px;color:#ffebc4}.card small{display:block;color:#c9c8e9;font:11px Arial;margin-top:4px}
+.preview{position:relative;min-height:480px;border:1px solid #d9c18a88;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#6261a5 0%,#252d61 48%,#151a3c 100%);box-shadow:0 15px 40px #05081788}
+.moon{position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8dc,#d9c9ff 48%,#9382cb 72%);right:14%;top:8%;box-shadow:0 0 60px #d6c4ff99}
+.castle{position:absolute;bottom:42%;left:4%;right:4%;height:150px;opacity:.75;background:linear-gradient(transparent 35%,#20274c 36%);clip-path:polygon(0 100%,0 65%,9% 65%,9% 44%,15% 44%,15% 65%,25% 65%,25% 28%,32% 28%,32% 0,38% 28%,38% 65%,52% 65%,52% 42%,59% 42%,59% 16%,65% 42%,65% 65%,78% 65%,78% 38%,85% 38%,85% 65%,100% 65%,100% 100%)}
+.hill{position:absolute;bottom:0;width:130%;height:43%;left:-15%;background:linear-gradient(160deg,#31436c,#121b3b);border-radius:50% 50% 0 0}
+.avatar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:76%;width:62%;display:flex;align-items:end;justify-content:center}
+.person{position:relative;width:180px;height:310px;filter:drop-shadow(0 15px 12px #090c1eaa)}
+.hair{position:absolute;z-index:4;top:0;left:39px;width:105px;height:125px;background:linear-gradient(90deg,#3b2136,#a56d54,#3a2035);border-radius:48% 48% 35% 35%;box-shadow:inset 10px 0 #ffffff18}
+.face{position:absolute;z-index:3;top:28px;left:57px;width:70px;height:86px;border-radius:45% 45% 48% 48%;background:linear-gradient(110deg,#f7d5c0,#c98e80);box-shadow:inset -9px -4px #a45d6655}
+.face:before{content:"";position:absolute;top:38px;left:13px;width:10px;height:4px;border-radius:50%;background:#473454;box-shadow:34px 0 #473454}
+.face:after{content:"";position:absolute;top:62px;left:29px;width:13px;height:5px;border-bottom:2px solid #a44e68;border-radius:50%}
+.body{position:absolute;z-index:2;bottom:0;left:15px;width:150px;height:190px;background:linear-gradient(90deg,#d9d5ee,#fff0d2 48%,#8b80b5);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border:1px solid #ffe7b3}
+.body:after{content:"✧";position:absolute;top:25px;left:66px;color:#a67bd9;font-size:30px}
+.shoulder{position:absolute;z-index:5;top:108px;left:20px;width:140px;height:35px;border-radius:50%;border-top:8px solid #f4dca6}
+.preview.dark .person .hair{background:linear-gradient(90deg,#171329,#4a2868,#171329)}.preview.dark .body{background:linear-gradient(90deg,#21182f,#5d3b78,#181329)}.preview.dark .face{background:linear-gradient(110deg,#f0cbbd,#bd807f)}
+.info{position:absolute;z-index:8;left:16px;right:16px;bottom:15px;padding:15px 17px;border:1px solid #e8d19b99;border-radius:14px;background:#11162fd9;backdrop-filter:blur(9px)}
+.info h2{margin:0 0 6px;color:#ffe3a5;font-size:26px}.info p{margin:0 0 10px;color:#e1def5;font:14px/1.45 Arial}.traits{display:flex;flex-wrap:wrap;gap:7px}.trait{font:12px Arial;padding:6px 9px;border:1px solid #c4a9ef88;border-radius:20px;color:#e8d9ff;background:#5b438344}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.hint{color:#c9c4e8;font:13px Arial}.btn{border:1px solid #ffe3a1;border-radius:30px;padding:13px 25px;color:#2a2041;background:linear-gradient(180deg,#fff0bd,#d8a94f);font:bold 16px Georgia;box-shadow:0 0 22px #e9c36a55;cursor:pointer}.btn:active{transform:scale(.98)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,130px);background:#171b3eee;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;transition:.3s;z-index:20;font:14px Arial}.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.races{grid-template-columns:repeat(3,1fr);gap:8px}.card{min-height:118px}.symbol{height:62px;font-size:40px}.preview{min-height:470px;order:-1}.actions{align-items:flex-start;flex-direction:column}.btn{width:100%}.tag{display:none}}
+</style></head>
+<body>
+<header><div class="logo">☾ EVERDREAM</div><div class="tag">Мечтай. Исследуй. Живи своей историей.</div></header>
+<main><div class="title"><h1>Выбор расы</h1><p>Кем ты станешь в этом мире?</p></div>
+<div class="layout"><section class="races" id="races"></section>
+<section class="preview" id="preview"><div class="moon"></div><div class="castle"></div><div class="hill"></div><div class="avatar"><div class="person"><div class="hair"></div><div class="face"></div><div class="shoulder"></div><div class="body"></div></div></div><div class="info"><h2 id="raceName">Человек</h2><p id="description">Универсальная раса, способная найти свой путь в любом уголке мира.</p><div class="traits" id="traits"></div></div></section></div>
+<div class="actions"><div class="hint">Выбор расы можно будет изменить до начала приключения.</div><button class="btn" id="choose">Выбрать расу&nbsp; ➜</button></div></main><div class="toast" id="toast"></div>
+<script>
+const races=[
+{name:"Человек",icon:"☀️",sub:"Универсальность",desc:"Любознательные и решительные. Люди быстро приспосабливаются к переменам и способны освоить самые разные ремёсла и пути.",traits:["Гибкость развития","Быстрая адаптация","Разные таланты"]},
+{name:"Эльф",icon:"🌿",sub:"Мудрость природы",desc:"Народ древних лесов, чья жизнь тесно связана с магией, тайнами и дыханием природы.",traits:["Чуткость к магии","Ловкость","Знание трав"]},
+{name:"Дварф",icon:"⛏️",sub:"Мастерство гор",desc:"Стойкий народ горных залов. Дварфы ценят мастерство, верность слову и силу созданных своими руками вещей.",traits:["Выносливость","Ремесло","Сопротивление"]},
+{name:"Котиан",icon:"🐾",sub:"Звериная грация",desc:"Проворный и любознательный народ с кошачьими чертами. Они замечают то, что ускользает от других.",traits:["Проворство","Острый слух","Тихий шаг"]},
+{name:"Драконорождённый",icon:"🐉",sub:"Наследие драконов",desc:"Потомки древней драконьей крови. Их отличают необычная стойкость и врождённая связь со стихиями.",traits:["Сила","Стихийный дар","Стойкость"]},
+{name:"Демон",icon:"🔥",sub:"Пламя глубин",desc:"Носители древней силы, чья внешность и способности могут сильно различаться от рода к роду.",traits:["Сила воли","Огненный талант","Ночная зоркость"]},
+{name:"Небесный",icon:"✨",sub:"Свет звёзд",desc:"Редкий народ, связанный с высотами и небесными явлениями. Их присутствие словно приносит с собой тихое сияние.",traits:["Лёгкость","Светлая магия","Спокойствие"]},
+{name:"Дух природы",icon:"🌸",sub:"Дыхание мира",desc:"Существа, рождённые из древней жизненной силы лесов, рек и цветущих долин.",traits:["Природная магия","Связь с живым","Восстановление"]},
+{name:"Слайм",icon:"💧",sub:"Живая стихия",desc:"Необычные разумные создания, способные менять форму и удивлять даже самых опытных исследователей.",traits:["Изменчивая форма","Сопротивление","Необычные умения"]},
+{name:"Таинственная",icon:"❔",sub:"Неизвестное происхождение",desc:"Однажды эта раса откроет свою тайну. Пока её история скрыта даже от мудрейших летописцев.",traits:["Тайна","Неизведанный потенциал","Особый путь"]}
+];
+let selected=0;
+const grid=document.getElementById('races');
+function render(){grid.innerHTML='';races.forEach((r,i)=>{let b=document.createElement('button');b.className='card'+(i===selected?' active':'');b.innerHTML=`<div class="symbol">${r.icon}</div><b>${r.name}</b><small>${r.sub}</small>`;b.onclick=()=>{selected=i;update()};grid.appendChild(b)});update()}
+function update(){[...grid.children].forEach((e,i)=>e.classList.toggle('active',i===selected));let r=races[selected];document.getElementById('raceName').textContent=r.name;document.getElementById('description').textContent=r.desc;document.getElementById('traits').innerHTML=r.traits.map(t=>`<span class="trait">${t}</span>`).join('');document.getElementById('preview').classList.toggle('dark',selected===5)}
+document.getElementById('choose').onclick=()=>{let r=races[selected];localStorage.setItem('everdream_race',r.name);let t=document.getElementById('toast');t.textContent=`Выбрана раса: ${r.name}. Следующий этап — создание героя!`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
+render();
+</script></body></html>
