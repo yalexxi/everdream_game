@@ -3,282 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111329">
-<title>EVERDREAM — Выбор расы</title>
+<title>EVERDREAM — Создание персонажа</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#111329;
+ color:#f7e9d0;
+ font-family:Georgia,serif;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: white;
-  font-family: Georgia, serif;
-  background:
-    radial-gradient(ellipse at top, #51477d, transparent 65%),
-    linear-gradient(145deg, #10142c, #29204c, #101329);
+header{
+ text-align:center;
+ padding:20px;
+ background:#171932;
+ border-bottom:1px solid #bda16c;
 }
 
-header {
-  padding: 22px;
-  text-align: center;
-  border-bottom: 1px solid #d8bd82;
-  background: #101329bb;
+.logo{
+ font-size:32px;
+ letter-spacing:6px;
+ color:#f5dba4;
 }
 
-.logo {
-  font-size: 35px;
-  letter-spacing: 5px;
-  color: #ffe5ad;
-  text-shadow: 0 0 20px #c9a4ff;
+.subtitle{
+ margin-top:8px;
+ color:#c9bbdf;
+ font-style:italic;
 }
 
-.subtitle {
-  color: #d7c9f5;
-  font-style: italic;
-  margin-top: 8px;
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:20px;
 }
 
-main {
-  max-width: 1250px;
-  margin: auto;
-  padding: 25px 15px;
+h1{
+ text-align:center;
+ color:#f5dba4;
+ font-size:30px;
 }
 
-h1 {
-  text-align: center;
-  color: #ffe2a4;
-  font-size: 38px;
+.screen{display:none}
+.screen.active{display:block}
+
+.panel{
+ background:linear-gradient(145deg,#28294c,#171a35);
+ border:1px solid #8274a8;
+ border-radius:15px;
+ padding:18px;
 }
 
-.intro {
-  text-align: center;
-  color: #d8d1ee;
-  margin-bottom: 30px;
+.races{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 20px;
+.race{
+ padding:17px;
+ border:1px solid #8175a8;
+ background:#252747;
+ color:white;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:17px;
 }
 
-.races {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+.race.active{
+ border:2px solid #f4d69b;
+ background:#51436f;
 }
 
-.card {
-  min-height: 125px;
-  padding: 12px 5px;
-  border: 1px solid #9e8acb;
-  border-radius: 14px;
-  background: linear-gradient(150deg, #34345f, #171b39);
-  color: white;
-  cursor: pointer;
-  font-family: Georgia, serif;
-  transition: .2s;
+.editor{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
 }
 
-.card.active {
-  border: 2px solid #ffe1a0;
-  background: linear-gradient(150deg, #75609d, #30244f);
-  box-shadow: 0 0 22px #e7c77b77;
+.preview{
+ min-height:470px;
+ border:1px solid #bda16c;
+ border-radius:15px;
+ background:
+ radial-gradient(circle at 50% 25%,#8276a9,#343457 45%,#11152c);
+ position:relative;
+ overflow:hidden;
 }
 
-.card:active {
-  transform: scale(.96);
+.preview img{
+ width:100%;
+ height:100%;
+ min-height:470px;
+ object-fit:contain;
+ position:absolute;
+ inset:0;
 }
 
-.symbol {
-  font-size: 40px;
-  margin-bottom: 8px;
+.preview-label{
+ position:absolute;
+ bottom:15px;
+ left:10px;
+ right:10px;
+ padding:12px;
+ background:#111329dd;
+ border:1px solid #bda16c;
+ border-radius:10px;
+ text-align:center;
 }
 
-.card b {
-  display: block;
-  color: #ffe8bd;
-  font-size: 15px;
+.controls{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
 }
 
-.card small {
-  display: block;
-  margin-top: 5px;
-  color: #c9c2e7;
+.control{
+ background:#202341;
+ border:1px solid #625b83;
+ border-radius:10px;
+ padding:14px;
 }
 
-.preview {
-  position: relative;
-  min-height: 480px;
-  overflow: hidden;
-  border: 1px solid #d8bd82;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 75% 20%, #e4d8ff 0 5%, transparent 6%),
-    linear-gradient(#7773a9, #34365e 55%, #141b38);
+.control h3{
+ margin:0 0 12px;
+ color:#f4d69b;
+ font-size:17px;
 }
 
-.moon {
-  position: absolute;
-  top: 35px;
-  right: 45px;
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  background: #eee4ff;
-  box-shadow: 0 0 60px #e5d5ff;
+.options{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
 }
 
-.castle {
-  position: absolute;
-  bottom: 40%;
-  width: 100%;
-  height: 130px;
-  opacity: .65;
-  background: #202747;
-  clip-path: polygon(
-    0 100%, 0 60%, 12% 60%, 12% 30%,
-    20% 30%, 20% 60%, 35% 60%, 35% 10%,
-    43% 0, 50% 10%, 50% 60%, 70% 60%,
-    70% 25%, 80% 25%, 80% 60%,
-    100% 60%, 100% 100%
-  );
+.option{
+ padding:9px 12px;
+ background:#363657;
+ color:white;
+ border:1px solid #8175a8;
+ border-radius:8px;
+ cursor:pointer;
 }
 
-.hill {
-  position: absolute;
-  bottom: 0;
-  width: 130%;
-  height: 40%;
-  left: -15%;
-  border-radius: 50% 50% 0 0;
-  background: linear-gradient(140deg, #526083, #141a35);
+.option.active{
+ background:#766194;
+ border-color:#ffe3a4;
 }
 
-.character {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 190px;
-  filter: drop-shadow(0 10px 15px #0009);
+input[type="text"]{
+ width:100%;
+ padding:12px;
+ border-radius:8px;
+ border:1px solid #a18bc7;
+ background:#171a35;
+ color:white;
+ font-size:16px;
 }
 
-.info {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  padding: 16px;
-  border: 1px solid #e7d09a;
-  border-radius: 13px;
-  background: #11162fe8;
+button{
+ font-family:Georgia,serif;
 }
 
-.info h2 {
-  color: #ffe3a5;
-  margin: 0 0 10px;
-  font-size: 27px;
+.actions{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ margin-top:20px;
 }
 
-.info p {
-  color: #e1def5;
-  line-height: 1.5;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
+.main-btn{
+ padding:14px 25px;
+ border:1px solid #ffe3a4;
+ border-radius:25px;
+ background:linear-gradient(#fff0bd,#d2a14b);
+ color:#302044;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.traits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+.secondary{
+ background:#292b4c;
+ color:#f5dba4;
+ border:1px solid #8d7bb2;
 }
 
-.trait {
-  padding: 7px 10px;
-  border: 1px solid #b89aff;
-  border-radius: 20px;
-  color: #eadfff;
-  font: 12px Arial;
-}
-
-.actions {
-  margin-top: 22px;
-  text-align: center;
-}
-
-.btn {
-  padding: 15px 30px;
-  border: 1px solid #ffe3a1;
-  border-radius: 30px;
-  background: linear-gradient(#fff0bd, #d8a94f);
-  color: #302044;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.btn:active {
-  transform: scale(.97);
-}
-
-.hint {
-  color: #c9c4e8;
-  margin-bottom: 15px;
-  font-size: 13px;
-}
-
-.toast {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 15px;
-  border: 1px solid #ffe3a1;
-  border-radius: 12px;
-  background: #171b3e;
-  display: none;
-  text-align: center;
-  width: 90%;
-  max-width: 400px;
-}
-
-.toast.show {
-  display: block;
-}
-
-@media(max-width: 760px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .preview {
-    min-height: 440px;
-    order: -1;
-  }
-
-  .races {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  h1 {
-    font-size: 30px;
-  }
-
-  .logo {
-    font-size: 27px;
-  }
-
-  .character {
-    font-size: 150px;
-  }
-
-  .btn {
-    width: 100%;
-  }
+@media(max-width:700px){
+ .editor{grid-template-columns:1fr}
+ .preview{min-height:390px}
+ .preview img{min-height:390px}
+ .logo{font-size:25px}
 }
 </style>
 </head>
@@ -286,204 +203,234 @@ h1 {
 <body>
 
 <header>
-  <div class="logo">☾ EVERDREAM</div>
-  <div class="subtitle">
-    Мечтай. Исследуй. Живи своей историей.
-  </div>
+ <div class="logo">EVERDREAM</div>
+ <div class="subtitle">Твоя история начинается здесь</div>
 </header>
 
 <main>
 
+<section id="raceScreen" class="screen active">
+
 <h1>Выбор расы</h1>
 
-<p class="intro">
-  Кем ты станешь в этом мире?
-</p>
+<div class="panel">
+ <p>Выбери народ, к которому будет принадлежать твой персонаж.</p>
+ <div class="races" id="raceList"></div>
+</div>
 
-<div class="layout">
-
-<section class="races" id="races"></section>
-
-<section class="preview">
-
-<div class="moon"></div>
-<div class="castle"></div>
-<div class="hill"></div>
-
-<div class="character" id="character">🧙</div>
-
-<div class="info">
-  <h2 id="raceName">Человек</h2>
-  <p id="description"></p>
-  <div class="traits" id="traits"></div>
+<div class="actions">
+ <button class="main-btn" onclick="openEditor()">
+ Продолжить ➜
+ </button>
 </div>
 
 </section>
 
+
+<section id="editorScreen" class="screen">
+
+<h1>Создание персонажа</h1>
+
+<div class="editor">
+
+<div class="preview">
+ <img id="characterImage"
+ src="assets/characters/default.webp"
+ alt="Персонаж EVERDREAM"
+ onerror="this.style.display='none'">
+
+ <div class="preview-label">
+  <strong id="previewName">Новый герой</strong>
+  <div id="previewRace">Человек</div>
+ </div>
+</div>
+
+<div class="controls">
+
+<div class="control">
+ <h3>Имя персонажа</h3>
+ <input id="characterName"
+ type="text"
+ maxlength="24"
+ placeholder="Введи имя героя"
+ oninput="updatePreview()">
+</div>
+
+<div class="control">
+ <h3>Пол</h3>
+ <div class="options">
+  <button class="option active" onclick="selectOption(this,'gender','Мужской')">Мужской</button>
+  <button class="option" onclick="selectOption(this,'gender','Женский')">Женский</button>
+ </div>
+</div>
+
+<div class="control">
+ <h3>Причёска</h3>
+ <div class="options">
+  <button class="option active" onclick="selectOption(this,'hair','Короткие')">Короткие</button>
+  <button class="option" onclick="selectOption(this,'hair','Длинные')">Длинные</button>
+  <button class="option" onclick="selectOption(this,'hair','Заплетённые')">Заплетённые</button>
+  <button class="option" onclick="selectOption(this,'hair','Свободные')">Свободные</button>
+ </div>
+</div>
+
+<div class="control">
+ <h3>Цвет волос</h3>
+ <div class="options">
+  <button class="option active" onclick="selectOption(this,'hairColor','Чёрный')">Чёрный</button>
+  <button class="option" onclick="selectOption(this,'hairColor','Белый')">Белый</button>
+  <button class="option" onclick="selectOption(this,'hairColor','Золотой')">Золотой</button>
+  <button class="option" onclick="selectOption(this,'hairColor','Рыжий')">Рыжий</button>
+  <button class="option" onclick="selectOption(this,'hairColor','Серебряный')">Серебряный</button>
+ </div>
+</div>
+
+<div class="control">
+ <h3>Цвет глаз</h3>
+ <div class="options">
+  <button class="option active" onclick="selectOption(this,'eyes','Голубой')">Голубой</button>
+  <button class="option" onclick="selectOption(this,'eyes','Зелёный')">Зелёный</button>
+  <button class="option" onclick="selectOption(this,'eyes','Янтарный')">Янтарный</button>
+  <button class="option" onclick="selectOption(this,'eyes','Фиолетовый')">Фиолетовый</button>
+  <button class="option" onclick="selectOption(this,'eyes','Красный')">Красный</button>
+ </div>
+</div>
+
+<div class="control">
+ <h3>Начальная одежда</h3>
+ <div class="options">
+  <button class="option active" onclick="selectOption(this,'clothes','Путешественник')">Путешественник</button>
+  <button class="option" onclick="selectOption(this,'clothes','Лёгкая броня')">Лёгкая броня</button>
+  <button class="option" onclick="selectOption(this,'clothes','Магическая мантия')">Мантия</button>
+ </div>
+</div>
+
+</div>
 </div>
 
 <div class="actions">
-
-<div class="hint">
-  Выбор расы можно изменить до начала приключения.
+ <button class="main-btn secondary" onclick="backToRaces()">← Назад</button>
+ <button class="main-btn" onclick="finishCharacter()">Создать персонажа</button>
 </div>
 
-<button class="btn" id="choose">
-  Выбрать эту расу ➜
-</button>
+</section>
 
+
+<section id="finishScreen" class="screen">
+
+<h1>Герой создан!</h1>
+
+<div class="panel" style="text-align:center">
+ <h2 id="finalName"></h2>
+ <p id="finalInfo"></p>
+ <p>Твоя история в EVERDREAM скоро начнётся...</p>
 </div>
+
+</section>
 
 </main>
 
-<div class="toast" id="toast"></div>
-
 <script>
 
-const races = [
-
-{
-name:"Люди",
-icon:"⚔️",
-character:"🧙",
-desc:"Народ великих королевств, торговцев и путешественников. Люди способны найти своё место практически в любом уголке мира.",
-traits:["Адаптация","Развитие","Универсальность"]
-},
-
-{
-name:"Эльфы",
-icon:"🌿",
-character:"🧝",
-desc:"Древний народ лесов. Их культура тесно связана с природой, магией и знаниями предков.",
-traits:["Природная магия","Ловкость","Долголетие"]
-},
-
-{
-name:"Дварфы",
-icon:"⛏️",
-character:"🧔",
-desc:"Народ горных крепостей, кузнецов и великих мастеров. Их стойкость воспета в древних легендах.",
-traits:["Выносливость","Кузнечное дело","Сила"]
-},
-
-{
-name:"Котианы",
-icon:"🐾",
-character:"🐈",
-desc:"Загадочный народ с кошачьими чертами. Они быстры, любознательны и обладают невероятно острыми чувствами.",
-traits:["Проворство","Слух","Скрытность"]
-},
-
-{
-name:"Драконорождённые",
-icon:"🐉",
-character:"🐲",
-desc:"Потомки древней драконьей крови. В их жилах пробуждается сила забытых драконов.",
-traits:["Стихии","Мощь","Стойкость"]
-},
-
-{
-name:"Демоны",
-icon:"🔥",
-character:"😈",
-desc:"Народ глубинных земель. Их история наполнена древними договорами, запретной магией и борьбой за свободу.",
-traits:["Огненная магия","Сила воли","Ночная зоркость"]
-},
-
-{
-name:"Небесные",
-icon:"✨",
-character:"👼",
-desc:"Редкий народ, связанный с небесными силами и древним светом. Их происхождение окутано легендами.",
-traits:["Светлая магия","Лёгкость","Духовная сила"]
-},
-
-{
-name:"Духи природы",
-icon:"🌸",
-character:"🧚",
-desc:"Существа, рождённые из жизненной силы мира. Они чувствуют леса, реки и всё живое вокруг.",
-traits:["Природная магия","Исцеление","Связь с миром"]
-},
-
-{
-name:"Слаймы",
-icon:"💧",
-character:"💧",
-desc:"Необычные разумные создания, способные изменять форму и приспосабливаться к окружающему миру.",
-traits:["Изменение формы","Сопротивление","Гибкость"]
-},
-
-{
-name:"Неизвестные",
-icon:"❔",
-character:"🌌",
-desc:"Раса, о которой не сохранилось достоверных сведений. Возможно, именно тебе предстоит раскрыть её тайну.",
-traits:["Тайна","Неизвестный потенциал","Особый путь"]
-}
-
+const races=[
+ "Люди",
+ "Эльфы",
+ "Дварфы",
+ "Котианы",
+ "Драконорождённые",
+ "Демоны",
+ "Небесные",
+ "Духи природы",
+ "Слаймы",
+ "Неизвестные"
 ];
 
-let selected = 0;
+let selectedRace="Люди";
 
-const grid = document.getElementById("races");
-
-function render() {
-
-grid.innerHTML = "";
-
-races.forEach((race,index) => {
-
-const button = document.createElement("button");
-
-button.className = "card";
-
-button.innerHTML = `
-<div class="symbol">${race.icon}</div>
-<b>${race.name}</b>
-<small>${race.traits[0]}</small>
-`;
-
-button.onclick = () => {
-selected = index;
-update();
+const character={
+ gender:"Мужской",
+ hair:"Короткие",
+ hairColor:"Чёрный",
+ eyes:"Голубой",
+ clothes:"Путешественник"
 };
 
-grid.appendChild(button);
+const raceList=document.getElementById("raceList");
 
+races.forEach((race,index)=>{
+ const button=document.createElement("button");
+ button.className="race"+(index===0?" active":"");
+ button.textContent=race;
+
+ button.onclick=()=>{
+  selectedRace=race;
+  document.querySelectorAll(".race").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+ };
+
+ raceList.appendChild(button);
 });
 
-update();
-
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
 }
 
-function update() {
-
-[...grid.children].forEach((button,index) => {
-button.classList.toggle("active",index === selected);
-});
-
-const race = races[selected];
-
-document.getElementById("raceName").textContent = race.name;
-
-document.getElementById("description").textContent = race.desc;
-
-document.getElementById("character").textContent = race.character;
-
-document.getElementById("traits").innerHTML =
-race.traits.map(trait =>
-`<span class="trait">${trait}</span>`
-).join("");
-
+function openEditor(){
+ document.getElementById("previewRace").textContent=selectedRace;
+ showScreen("editorScreen");
 }
 
-document.getElementById("choose").onclick = () => {
+function backToRaces(){
+ showScreen("raceScreen");
+}
 
-const race = races[selected];
+function selectOption(button,key,value){
+ character[key]=value;
 
-localStorage.setItem("everdream_race",race.name);
+ const parent=button.parentElement;
+ parent.querySelectorAll(".option").forEach(b=>b.classList.remove("active"));
 
-const toast = document.getElementById("toast");
+ button.classList.add("active");
+ updatePreview();
+}
 
-toast.textContent =
+function updatePreview(){
+ const name=document.getElementById("characterName").value.trim();
+
+ document.getElementById("previewName").textContent=
+ name||"Новый герой";
+
+ document.getElementById("previewRace").textContent=selectedRace;
+}
+
+function finishCharacter(){
+
+ const name=document.getElementById("characterName").value.trim();
+
+ if(!name){
+  alert("Сначала придумай имя своему персонажу!");
+  return;
+ }
+
+ const save={
+  name:name,
+  race:selectedRace,
+  ...character
+ };
+
+ localStorage.setItem("everdream_character",JSON.stringify(save));
+
+ document.getElementById("finalName").textContent=name;
+
+ document.getElementById("finalInfo").textContent=
+ selectedRace+" • "+character.gender;
+
+ showScreen("finishScreen");
+}
+
+</script>
+
+</body>
+</html>
